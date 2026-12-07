@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="ibg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19191d"/>
+      <stop offset="100%" stop-color="#101012"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#ibg)"/>
+  <circle cx="520" cy="90" r="140" fill="#FFDB70" fill-opacity="0.14"/>
+  <rect x="44" y="56" width="150" height="30" rx="15" fill="#FFDB70" fill-opacity="0.18" stroke="#FFDB70" stroke-opacity="0.5"/>
+  <text x="119" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFDB70" letter-spacing="0.9">ON-DEVICE ML</text>
+  <text x="44" y="156" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#fafafa">Core ML &amp; ML Kit Pipelines</text>
+  <rect x="44" y="186" width="52" height="5" rx="2.5" fill="#FFDB70"/>
+  <rect x="44" y="236" width="380" height="14" rx="7" fill="#26262a"/>
+  <rect x="44" y="264" width="310" height="14" rx="7" fill="#222226"/>
+  <rect x="44" y="292" width="240" height="14" rx="7" fill="#1e1e22"/>
+  <circle cx="524" cy="272" r="52" fill="#1d1d21" stroke="#FFDB70" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="524" cy="272" r="16" fill="#FFDB70"/>
+</svg>

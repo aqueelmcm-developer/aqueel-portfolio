@@ -1,0 +1,149 @@
+import { useState, type FormEvent } from 'react';
+import { ExternalLink, Map, Send } from 'lucide-react';
+import { profileData } from '../../data/profile';
+
+export function ContactTab() {
+  const [mapLoaded, setMapLoaded] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setStatusMsg(null);
+
+    if (!name.trim() || !isEmailValid || !subject.trim() || !message.trim()) {
+      setErrorMsg('Please fill in your name, a valid email address, subject, and message.');
+      return;
+    }
+
+    setErrorMsg(null);
+    const mailtoSubject = encodeURIComponent(`[Portfolio] ${subject.trim()}`);
+    const mailtoBody = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+    );
+    window.location.href = `mailto:${profileData.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
+    setStatusMsg(
+      `Opening your email client to send directly to ${profileData.email}.`
+    );
+  };
+
+  return (
+    <article className="panel-article" aria-label="Contact">
+      <header>
+        <h2 className="h2 article-title">Contact</h2>
+      </header>
+
+      <section className="mapbox" aria-label="Location map">
+        <a
+          href={profileData.googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`map-open-pill ${mapLoaded ? 'loaded' : ''}`}
+        >
+          <span>Open in Google Maps</span>
+          <ExternalLink size={12} />
+        </a>
+
+        {mapLoaded ? (
+          <iframe
+            title="Pune and Malegaon, Maharashtra interactive map"
+            src={profileData.osmEmbedUrl}
+            loading="lazy"
+          />
+        ) : (
+          <>
+            <img
+              src="/images/map-preview.svg"
+              alt="Dark map preview of Pune and Malegaon, Maharashtra, India"
+              className="map-preview-img"
+            />
+            <button
+              type="button"
+              className="map-load-btn"
+              onClick={() => setMapLoaded(true)}
+            >
+              <Map size={15} />
+              <span>Load interactive map</span>
+            </button>
+          </>
+        )}
+      </section>
+
+      <section aria-labelledby="contact-form-heading">
+        <h3 id="contact-form-heading" className="h3 form-title">
+          Contact Form
+        </h3>
+
+        <form className="contact-form" onSubmit={handleSubmit} noValidate>
+          <div className="form-row">
+            <input
+              type="text"
+              name="fullname"
+              autoComplete="name"
+              className={`form-input ${submitted && !name.trim() ? 'invalid' : ''}`}
+              placeholder="Full name"
+              aria-label="Full name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
+            <input
+              type="email"
+              name="email"
+              autoComplete="email"
+              className={`form-input ${submitted && !isEmailValid ? 'invalid' : ''}`}
+              placeholder="Email address"
+              aria-label="Email address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+
+          <input
+            type="text"
+            name="subject"
+            autoComplete="off"
+            className={`form-input ${submitted && !subject.trim() ? 'invalid' : ''}`}
+            placeholder="Subject"
+            aria-label="Subject"
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            required
+          />
+
+          <textarea
+            name="message"
+            autoComplete="off"
+            className={`form-input ${submitted && !message.trim() ? 'invalid' : ''}`}
+            placeholder="Your Message"
+            aria-label="Your Message"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            required
+          />
+
+          <div className="form-footer">
+            <div>
+              {errorMsg && <p className="form-feedback error">{errorMsg}</p>}
+              {statusMsg && <p className="form-feedback">{statusMsg}</p>}
+            </div>
+
+            <button type="submit" className="btn-primary form-btn">
+              <Send size={15} />
+              <span>Send Message</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </article>
+  );
+}
