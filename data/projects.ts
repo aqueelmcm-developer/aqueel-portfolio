@@ -264,7 +264,15 @@ export const projects: ProjectItem[] = [
       'Published on the Apple App Store',
     ],
     tags: ['Flutter', 'Loyalty', 'REST API', 'iOS'],
-    image: '/images/projects/thesmiles.svg',
+    image: '/images/projects/thesmiles-1.jpg',
+    gallery: [
+      '/images/projects/thesmiles-1.jpg',
+      '/images/projects/thesmiles-2.png',
+      '/images/projects/thesmiles-3.jpg',
+      '/images/projects/thesmiles-4.jpg',
+      '/images/projects/thesmiles-5.jpg',
+      '/images/projects/thesmiles-6.jpg',
+    ],
     url: null,
   },
   {

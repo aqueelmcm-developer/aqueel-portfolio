@@ -31,6 +31,8 @@ export function renderLlmsTxt(): string {
 ## Documents & Machine-Readable Endpoints
 
 - [Full Portfolio Dossier (llms-full.txt)](${baseUrl}/llms-full.txt): Complete factual text summary of experience, skills, projects, and insights.
+- [Search for Agents](${baseUrl}/.well-known/search?q={query}): Site-wide keyword and natural-language Markdown search endpoint.
+- [MCP Server](${baseUrl}/mcp): Streamable HTTP Model Context Protocol server ([Server Card](${baseUrl}/.well-known/mcp/server-card.json)).
 - [Resume PDF](${baseUrl}${profileData.resumeUrl}): Downloadable curriculum vitae.
 - [Portfolio JSON API](${baseUrl}/api/profile): Structured JSON representation of profile, experience, skills, projects, and insights.
 - [OpenAPI Specification](${baseUrl}/api/openapi.json): OpenAPI 3.1 definition for public read-only endpoints.
@@ -50,21 +52,34 @@ export function renderLlmsFullTxt(): string {
   const baseUrl = siteConfig.url;
 
   return [
-    renderPageMarkdown('/'),
+    renderPageMarkdown('/', false),
     '---',
-    renderPageMarkdown('/resume'),
+    renderPageMarkdown('/resume', false),
     '---',
-    renderPageMarkdown('/portfolio'),
+    renderPageMarkdown('/portfolio', false),
     '---',
-    renderPageMarkdown('/insights'),
+    renderPageMarkdown('/insights', false),
     '---',
-    renderPageMarkdown('/contact'),
+    renderPageMarkdown('/contact', false),
     `Canonical Site: ${baseUrl}`,
   ].join('\n\n');
 }
 
-export function renderPageMarkdown(pathname: string): string {
+export function renderPageMarkdown(pathname: string, includeAgentFrontMatter = true): string {
   const baseUrl = siteConfig.url;
+  const frontMatter = includeAgentFrontMatter
+    ? `---
+agent:
+  instructions: "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."
+  endpoint: "${baseUrl}/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
+---
+
+`
+    : '';
+
+  let body = '';
 
   switch (pathname) {
     case '/resume': {
@@ -81,7 +96,7 @@ export function renderPageMarkdown(pathname: string): string {
         )
         .join('\n\n');
 
-      return `# Resume — ${profileData.name}
+      body = `# Resume — ${profileData.name}
 
 Canonical URL: ${baseUrl}/resume
 Download CV: ${baseUrl}${profileData.resumeUrl}
@@ -94,6 +109,7 @@ ${eduBlock}
 
 ${expBlock}
 `;
+      break;
     }
 
     case '/portfolio': {
@@ -106,7 +122,7 @@ ${expBlock}
         )
         .join('\n\n');
 
-      return `# Portfolio — ${profileData.name}
+      body = `# Portfolio — ${profileData.name}
 
 Canonical URL: ${baseUrl}/portfolio
 
@@ -114,6 +130,7 @@ Canonical URL: ${baseUrl}/portfolio
 
 ${projBlock}
 `;
+      break;
     }
 
     case '/insights': {
@@ -124,12 +141,13 @@ ${projBlock}
         )
         .join('\n\n');
 
-      return `# Engineering Insights — ${profileData.name}
+      body = `# Engineering Insights — ${profileData.name}
 
 Canonical URL: ${baseUrl}/insights
 
 ${notesBlock}
 `;
+      break;
     }
 
     case '/contact': {
@@ -138,7 +156,7 @@ ${notesBlock}
         .map((s) => `- ${s.label}: ${s.url}`)
         .join('\n');
 
-      return `# Contact — ${profileData.name}
+      body = `# Contact — ${profileData.name}
 
 Canonical URL: ${baseUrl}/contact
 
@@ -153,6 +171,7 @@ Canonical URL: ${baseUrl}/contact
 
 ${socials}
 `;
+      break;
     }
 
     case '/':
@@ -170,7 +189,7 @@ ${socials}
         )
         .join('\n');
 
-      return `# ${profileData.name} — ${profileData.role}
+      body = `# ${profileData.name} — ${profileData.role}
 
 Canonical URL: ${baseUrl}/
 
@@ -188,6 +207,9 @@ ${skillsBlock}
 
 ${credsBlock}
 `;
+      break;
     }
   }
+
+  return `${frontMatter}${body}`;
 }

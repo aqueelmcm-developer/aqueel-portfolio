@@ -3,6 +3,7 @@ import { Manrope } from 'next/font/google';
 import { JsonLd } from '@/components/layout/JsonLd';
 import { Navbar } from '@/components/layout/Navbar';
 import { Sidebar } from '@/components/layout/Sidebar';
+import { WebMcpProvider } from '@/components/layout/WebMcpProvider';
 import { siteConfig } from '@/config/site';
 import { profileData } from '@/data/profile';
 import { getPersonJsonLd, getWebsiteJsonLd } from '@/lib/structured-data';
@@ -88,14 +89,16 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  ...(googleVerification || bingVerification
-    ? {
-      verification: {
-        ...(googleVerification ? { google: googleVerification } : {}),
-        ...(bingVerification ? { other: { 'msvalidate.01': bingVerification } } : {}),
-      },
-    }
-    : {}),
+  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
+  other: {
+    ...(bingVerification ? { 'msvalidate.01': bingVerification } : {}),
+    'agent:instructions':
+      'Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.',
+    'agent:endpoint': `${siteConfig.url}/.well-known/search?q={query}`,
+    'agent:method': 'GET',
+    'agent:documentation':
+      'https://developers.cloudflare.com/ai-search/how-to/search-for-agents/',
+  },
 };
 
 export default function RootLayout({
@@ -107,6 +110,7 @@ export default function RootLayout({
     <html lang="en" className={manrope.variable} suppressHydrationWarning>
       <body>
         <JsonLd data={[getWebsiteJsonLd(), getPersonJsonLd()]} />
+        <WebMcpProvider />
         <main className="app-main">
           <Sidebar />
           <div className="main-content">

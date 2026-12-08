@@ -67,6 +67,31 @@ export function GET() {
             },
           },
         },
+        '/.well-known/search': {
+          get: {
+            operationId: 'searchPortfolioForAgents',
+            summary: 'Search across the entire portfolio and return ranked Markdown results',
+            parameters: [
+              {
+                name: 'q',
+                in: 'query',
+                required: true,
+                schema: { type: 'string' },
+                description: 'Keyword or natural-language search query',
+              },
+            ],
+            responses: {
+              '200': {
+                description: 'Ranked Markdown search results across portfolio sections',
+                content: {
+                  'text/markdown': {
+                    schema: { type: 'string' },
+                  },
+                },
+              },
+            },
+          },
+        },
         '/api/health': {
           get: {
             operationId: 'getHealthStatus',

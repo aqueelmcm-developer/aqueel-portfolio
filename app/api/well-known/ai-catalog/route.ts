@@ -17,6 +17,16 @@ export function GET() {
       },
       entries: [
         {
+          identifier: `urn:air:${host}:mcp:portfolio`,
+          displayName: `${profileData.name} Portfolio MCP Server`,
+          type: 'application/mcp-server-card+json',
+          url: `${baseUrl}/.well-known/mcp/server-card.json`,
+          representativeQueries: [
+            'Search Aqueel Ahmed portfolio for Flutter or PayChap',
+            'List Aqueel Ahmed mobile applications and resume experience',
+          ],
+        },
+        {
           identifier: `urn:air:${host}:api:portfolio-profile`,
           displayName: 'Aqueel Ahmed Portfolio Profile API',
           type: 'application/openapi+json',

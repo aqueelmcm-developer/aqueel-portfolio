@@ -91,7 +91,13 @@ export function ContactView() {
           Contact Form
         </h3>
 
-        <form className="contact-form" onSubmit={handleSubmit} noValidate>
+        <form
+          className="contact-form"
+          onSubmit={handleSubmit}
+          noValidate
+          toolname="contact_aqueel_ahmed"
+          tooldescription="Send an inquiry or project message to Aqueel Ahmed via his email client."
+        >
           <div className="form-row">
             <input
               type="text"
@@ -100,6 +106,7 @@ export function ContactView() {
               className={`form-input ${submitted && !name.trim() ? 'invalid' : ''}`}
               placeholder="Full name"
               aria-label="Full name"
+              toolparamdescription="Sender's full name"
               aria-invalid={submitted && !name.trim()}
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -112,6 +119,7 @@ export function ContactView() {
               className={`form-input ${submitted && !isEmailValid ? 'invalid' : ''}`}
               placeholder="Email address"
               aria-label="Email address"
+              toolparamdescription="Sender's valid email address for replies"
               aria-invalid={submitted && !isEmailValid}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -126,6 +134,7 @@ export function ContactView() {
             className={`form-input ${submitted && !subject.trim() ? 'invalid' : ''}`}
             placeholder="Subject"
             aria-label="Subject"
+            toolparamdescription="Short subject line describing the inquiry"
             aria-invalid={submitted && !subject.trim()}
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
@@ -138,6 +147,7 @@ export function ContactView() {
             className={`form-input ${submitted && !message.trim() ? 'invalid' : ''}`}
             placeholder="Your Message"
             aria-label="Your Message"
+            toolparamdescription="Detailed message or project inquiry for Aqueel Ahmed"
             aria-invalid={submitted && !message.trim()}
             value={message}
             onChange={(e) => setMessage(e.target.value)}

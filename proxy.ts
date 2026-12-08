@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { estimateMarkdownTokens, renderPageMarkdown } from '@/lib/markdown';
 
 const AGENT_LINK_HEADERS = [
+  '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
   '</llms.txt>; rel="describedby"; type="text/plain"',
   '</.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"',
   '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',

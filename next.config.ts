@@ -59,6 +59,18 @@ const nextConfig: NextConfig = {
         source: '/.well-known/ai-catalog.json',
         destination: '/api/well-known/ai-catalog',
       },
+      {
+        source: '/.well-known/search',
+        destination: '/api/well-known/search',
+      },
+      {
+        source: '/.well-known/mcp/server-card.json',
+        destination: '/api/well-known/mcp-server-card',
+      },
+      {
+        source: '/.well-known/poppy.json',
+        destination: '/api/well-known/poppy',
+      },
     ];
   },
   async headers() {

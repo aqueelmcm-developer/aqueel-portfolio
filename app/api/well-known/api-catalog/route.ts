@@ -42,6 +42,36 @@ export function GET() {
           },
         ],
       },
+      {
+        anchor: `${baseUrl}/.well-known/search`,
+        'service-desc': [
+          {
+            href: `${baseUrl}/api/openapi.json`,
+            type: 'application/json',
+          },
+        ],
+        'service-doc': [
+          {
+            href: 'https://developers.cloudflare.com/ai-search/how-to/search-for-agents/',
+            type: 'text/html',
+          },
+        ],
+      },
+      {
+        anchor: `${baseUrl}/mcp`,
+        'service-desc': [
+          {
+            href: `${baseUrl}/.well-known/mcp/server-card.json`,
+            type: 'application/json',
+          },
+        ],
+        'service-doc': [
+          {
+            href: `${baseUrl}/llms.txt`,
+            type: 'text/plain',
+          },
+        ],
+      },
     ],
   };
 
