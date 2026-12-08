@@ -54,7 +54,7 @@ export function ContactTab() {
 
         {mapLoaded ? (
           <iframe
-            title="Pune and Malegaon, Maharashtra interactive map"
+            title="Malegaon, Nashik, Maharashtra interactive map"
             src={profileData.osmEmbedUrl}
             loading="lazy"
           />
@@ -62,7 +62,7 @@ export function ContactTab() {
           <>
             <img
               src="/images/map-preview.svg"
-              alt="Dark map preview of Pune and Malegaon, Maharashtra, India"
+              alt="Dark map preview of Malegaon, Nashik, Maharashtra, India"
               className="map-preview-img"
             />
             <button

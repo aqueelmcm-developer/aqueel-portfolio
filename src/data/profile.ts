@@ -13,14 +13,13 @@ export const profileData = {
   avatarAlt: 'Aqueel Ahmed — Senior Mobile Application Developer',
   email: 'aqueelmcm@gmail.com',
   phone: '+91 8149399138',
-  location: 'Pune / Malegaon, India',
-  fullLocation: 'Pune / Malegaon, Maharashtra, India',
-  timezone: 'Asia/Kolkata',
-  timezoneLabel: 'UTC+05:30',
+  location: 'Malegaon, Nashik, Maharashtra, India - 423203',
+  fullLocation: 'Malegaon, Nashik, Maharashtra, India - 423203',
   resumeUrl: '/resume/Aqueel_Ahmed_Modern_Resume.pdf',
-  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pune,+Maharashtra,+India',
+  googleMapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Malegaon,+Nashik,+Maharashtra,+India+423203',
   osmEmbedUrl:
-    'https://www.openstreetmap.org/export/embed.html?bbox=73.72%2C18.42%2C73.98%2C18.62&layer=mapnik&marker=18.5204%2C73.8567',
+    'https://www.openstreetmap.org/export/embed.html?bbox=74.45%2C20.50%2C74.58%2C20.62&layer=mapnik&marker=20.5579%2C74.5089',
   socials: [
     {
       id: 'linkedin',

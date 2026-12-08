@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
-  Clock,
   Facebook,
   Github,
   Globe,
@@ -18,20 +17,6 @@ import { profileData } from '../data/profile';
 interface SidebarProps {
   onOpenAvatar: () => void;
   onNavigateContact: () => void;
-}
-
-function formatKolkataTime(date: Date): string {
-  try {
-    const formatted = new Intl.DateTimeFormat('en-GB', {
-      timeZone: profileData.timezone,
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    }).format(date);
-    return `${formatted} (${profileData.timezoneLabel})`;
-  } catch {
-    return `12:00 (${profileData.timezoneLabel})`;
-  }
 }
 
 function SocialIcon({ id }: { id: string }) {
@@ -61,14 +46,6 @@ function SocialIcon({ id }: { id: string }) {
 
 export function Sidebar({ onOpenAvatar, onNavigateContact }: SidebarProps) {
   const [expanded, setExpanded] = useState(false);
-  const [localTime, setLocalTime] = useState(() => formatKolkataTime(new Date()));
-
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setLocalTime(formatKolkataTime(new Date()));
-    }, 15000);
-    return () => window.clearInterval(interval);
-  }, []);
 
   return (
     <aside className={`sidebar ${expanded ? 'active' : ''}`} aria-label="Developer profile">
@@ -139,16 +116,6 @@ export function Sidebar({ onOpenAvatar, onNavigateContact }: SidebarProps) {
             <div className="contact-info">
               <p className="contact-title">Location</p>
               <address>{profileData.location}</address>
-            </div>
-          </li>
-
-          <li className="contact-item">
-            <div className="icon-box" aria-hidden="true">
-              <Clock size={16} strokeWidth={1.8} />
-            </div>
-            <div className="contact-info">
-              <p className="contact-title">Local Time</p>
-              <time dateTime={new Date().toISOString()}>{localTime}</time>
             </div>
           </li>
         </ul>

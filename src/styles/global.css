@@ -380,6 +380,11 @@ button {
   white-space: nowrap;
 }
 
+.contact-info address {
+  white-space: normal;
+  line-height: 1.4;
+}
+
 .contact-link:hover {
   color: var(--orange-yellow-crayola);
 }
@@ -1388,6 +1393,7 @@ textarea.form-input {
 
 .drawer-preview {
   width: 100%;
+  flex-shrink: 0;
   aspect-ratio: 16 / 10;
   border-radius: 14px;
   overflow: hidden;
@@ -1403,7 +1409,8 @@ textarea.form-input {
 
 .drawer-preview-portrait {
   aspect-ratio: auto;
-  height: 360px;
+  height: 320px;
+  flex-shrink: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1421,12 +1428,13 @@ textarea.form-input {
 
 .drawer-gallery {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .drawer-gallery-thumb {
-  height: 76px;
+  height: 60px;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--jet);
