@@ -26,7 +26,7 @@ const securityHeaders = [
       "img-src 'self' data: blob:",
       "font-src 'self' data:",
       "frame-src 'self' https://www.openstreetmap.org",
-      "connect-src 'self'",
+      "connect-src 'self' https://api.web3forms.com",
       "object-src 'self'",
       "base-uri 'self'",
       "form-action 'self' mailto:",

@@ -19,22 +19,17 @@ export const profileData = {
   googleMapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Malegaon,+Nashik,+Maharashtra,+India+423203',
   osmEmbedUrl:
-    'https://www.openstreetmap.org/export/embed.html?bbox=74.45%2C20.50%2C74.58%2C20.62&layer=mapnik&marker=20.5579%2C74.5089',
+    'https://www.openstreetmap.org/export/embed.html?bbox=74.4847%2C20.5326%2C74.5647%2C20.5826&layer=mapnik&marker=20.5576%2C74.5247',
   socials: [
+    {
+      id: 'github',
+      label: 'GitHub',
+      url: 'https://github.com/aqueelmcm-developer',
+    },
     {
       id: 'linkedin',
       label: 'LinkedIn',
       url: 'https://www.linkedin.com/in/aqueel-ahmed-9623b4130?utm_source=share_via&utm_content=profile&utm_medium=member_android',
-    },
-    {
-      id: 'facebook',
-      label: 'Facebook',
-      url: 'https://www.facebook.com/share/1ChE2CFk4z/',
-    },
-    {
-      id: 'instagram',
-      label: 'Instagram',
-      url: 'https://www.instagram.com/aqueel1371?jplx=azFmYXUyNnhqZHNh',
     },
     {
       id: 'mail',

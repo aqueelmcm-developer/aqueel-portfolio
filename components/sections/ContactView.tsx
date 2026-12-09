@@ -7,6 +7,7 @@ import { profileData } from '@/data/profile';
 import { getImageMeta } from '@/lib/image-meta';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 export function ContactView() {
   const [mapLoaded, setMapLoaded] = useState(false);
@@ -14,30 +15,75 @@ export function ContactView() {
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
   const isEmailValid = EMAIL_PATTERN.test(email.trim());
   const mapPreviewMeta = getImageMeta('/images/map-preview.svg');
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     setSubmitted(true);
     setStatusMsg(null);
+
+    if (botcheck) {
+      return;
+    }
 
     if (!name.trim() || !isEmailValid || !subject.trim() || !message.trim()) {
       setErrorMsg('Please fill in your name, a valid email address, subject, and message.');
       return;
     }
 
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
+    if (!accessKey) {
+      setErrorMsg('Contact form is currently unavailable. Please reach out via email directly.');
+      return;
+    }
+
     setErrorMsg(null);
-    const mailtoSubject = encodeURIComponent(`[Portfolio] ${subject.trim()}`);
-    const mailtoBody = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
-    );
-    window.location.href = `mailto:${profileData.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
-    setStatusMsg(`Opening your email client to send directly to ${profileData.email}.`);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: name.trim(),
+          email: email.trim(),
+          subject: `[Portfolio] ${subject.trim()}`,
+          from_name: `${profileData.name} Portfolio`,
+          message: message.trim(),
+          botcheck: false,
+        }),
+      });
+
+      const result = (await response.json()) as { success?: boolean; message?: string };
+
+      if (response.ok && result.success) {
+        setName('');
+        setEmail('');
+        setSubject('');
+        setMessage('');
+        setSubmitted(false);
+        setStatusMsg(result.message || 'Thank you! Your message has been sent successfully.');
+      } else {
+        setErrorMsg(result.message || 'Unable to send your message right now. Please try again.');
+      }
+    } catch {
+      setErrorMsg('Network error while sending your message. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -96,8 +142,17 @@ export function ContactView() {
           onSubmit={handleSubmit}
           noValidate
           toolname="contact_aqueel_ahmed"
-          tooldescription="Send an inquiry or project message to Aqueel Ahmed via his email client."
+          tooldescription="Send an inquiry or project message directly to Aqueel Ahmed."
         >
+          <input
+            type="checkbox"
+            name="botcheck"
+            tabIndex={-1}
+            aria-hidden="true"
+            checked={botcheck}
+            onChange={(e) => setBotcheck(e.target.checked)}
+            style={{ display: 'none' }}
+          />
           <div className="form-row">
             <input
               type="text"
@@ -164,9 +219,14 @@ export function ContactView() {
               {statusMsg && <p className="form-feedback">{statusMsg}</p>}
             </div>
 
-            <button type="submit" className="btn-primary form-btn">
+            <button
+              type="submit"
+              className="btn-primary form-btn"
+              disabled={isSubmitting}
+              aria-busy={isSubmitting}
+            >
               <Send size={15} aria-hidden="true" />
-              <span>Send Message</span>
+              <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
             </button>
           </div>
         </form>

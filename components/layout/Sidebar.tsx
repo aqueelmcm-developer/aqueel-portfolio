@@ -6,10 +6,8 @@ import Link from 'next/link';
 import {
   ChevronDown,
   ChevronUp,
-  Facebook,
   Github,
   Globe,
-  Instagram,
   Linkedin,
   Mail,
   MapPin,
@@ -25,10 +23,6 @@ function SocialIcon({ id }: { id: string }) {
       return <Github size={16} strokeWidth={1.8} aria-hidden="true" />;
     case 'linkedin':
       return <Linkedin size={16} strokeWidth={1.8} aria-hidden="true" />;
-    case 'facebook':
-      return <Facebook size={16} strokeWidth={1.8} aria-hidden="true" />;
-    case 'instagram':
-      return <Instagram size={16} strokeWidth={1.8} aria-hidden="true" />;
     case 'appstore':
       return <Smartphone size={16} strokeWidth={1.8} aria-hidden="true" />;
     case 'playstore':
