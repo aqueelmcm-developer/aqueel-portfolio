@@ -56,8 +56,8 @@ export function Sidebar() {
             <Image
               src={profileData.avatar}
               alt={profileData.avatarAlt}
-              width={1080}
-              height={1440}
+              width={1224}
+              height={1285}
               sizes="(max-width: 579px) 80px, (max-width: 1249px) 120px, 150px"
               priority
             />

@@ -66,8 +66,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.ogImage,
-        width: 1080,
-        height: 1440,
+        width: 1224,
+        height: 1285,
         alt: profileData.avatarAlt,
       },
     ],

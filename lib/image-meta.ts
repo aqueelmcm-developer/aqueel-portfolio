@@ -17,7 +17,10 @@ export function getImageMeta(src: string): ImageDimensions {
   if (isSvg) {
     return { width: 640, height: 400, isSvg: true };
   }
-  if (src.includes('aqueel-avatar') || src.includes('profile.jpg')) {
+  if (src.includes('aqueel-avatar')) {
+    return { width: 1224, height: 1285, isSvg: false };
+  }
+  if (src.includes('profile.jpg')) {
     return { width: 1080, height: 1440, isSvg: false };
   }
   if (src.includes('hanadoc-')) {

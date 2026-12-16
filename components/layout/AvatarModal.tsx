@@ -42,8 +42,8 @@ export function AvatarModal({ open, onClose }: AvatarModalProps) {
         <Image
           src={profileData.avatar}
           alt={profileData.avatarAlt}
-          width={1080}
-          height={1440}
+          width={1224}
+          height={1285}
           sizes="(max-width: 500px) 92vw, 460px"
           priority
         />
