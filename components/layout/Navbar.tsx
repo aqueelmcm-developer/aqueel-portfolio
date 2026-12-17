@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { ThemeToggle } from './ThemeToggle';
 
 export type NavRouteHref = '/' | '/resume' | '/portfolio' | '/insights' | '/contact';
 
@@ -42,6 +43,9 @@ export function Navbar() {
             </li>
           );
         })}
+        <li className="theme-toggle-item">
+          <ThemeToggle />
+        </li>
       </ul>
     </nav>
   );

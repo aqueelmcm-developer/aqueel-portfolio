@@ -119,6 +119,7 @@ export function AboutView() {
               >
                 <span
                   aria-hidden="true"
+                  className="skill-badge"
                   style={{
                     width: 18,
                     height: 18,
